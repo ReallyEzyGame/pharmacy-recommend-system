@@ -17,9 +17,6 @@ df.fillna("", inplace=True)
 df['combined_text'] = df['generic_name'] + " " + df["drug_content"]
 
 print("Loading Transformer bi_encoder")
-
-
-
 index_name = "medicines"
 mapping = {
     "mappings": {
@@ -32,7 +29,7 @@ mapping = {
             "clean_ingredients": {"type": "keyword"},
             "content_vector": {
                 "type": "dense_vector",
-                "dims": 384,
+                "dims": 768,
                 "index": True,
                 "similarity": "cosine"
             }

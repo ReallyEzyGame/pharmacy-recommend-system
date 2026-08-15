@@ -23,7 +23,7 @@ services:
     build:
       context: ./backend
     deploy:
-      replicas: 3
+      replicas: 1
     depends_on:
       elasticsearch:
         condition: service_healthy
@@ -32,6 +32,8 @@ services:
     environment:
       - ELASTICSEARCH_URL=http://elasticsearch:9200
       - REDIS_URL=redis://redis:6379/0
+      - OLLAMA_URL=http://ollama:11434/api/generate
+      - LLM_MODEL_NAME=pharmacy_llama3_model
     networks:
       - med_network
   
@@ -59,7 +61,9 @@ services:
     ports:
       - "11434:11434"
     volumes:
-      - "./model/pharmacy_llama3_model:/models"
+      - ollama_data:/root/.ollama
+      # Use your actual host path on the left, but always mount to /models on the right
+      - ./work/pharmacy_llama3_gguf_gguf:/models
     deploy:
       resources:
         reservations:
@@ -69,8 +73,18 @@ services:
               capabilities: [gpu]
     networks:
       - med_network
+    # cd into the container's mounted folder before running the create command
+    entrypoint: >
+      /bin/sh -c "
+      ollama serve &
+      sleep 10;
+      cd /models && ollama create pharmacy_llama3_model -f Modelfile;
+      wait
+      "
+
 volumes:
   es_data:
+  ollama_data:
 
 networks:
   med_network:

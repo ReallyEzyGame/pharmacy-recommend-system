@@ -42,5 +42,7 @@ dist-ssr
 # data
 *.csv
 
+# model
+work/
 # others
 TODO

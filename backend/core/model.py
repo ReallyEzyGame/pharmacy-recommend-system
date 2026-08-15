@@ -1,5 +1,5 @@
 # intit all the neccessary models to run the backend
 from sentence_transformers import SentenceTransformer, CrossEncoder
 
-bi_encoder = SentenceTransformer("all-MiniLM-L6-v2")
-cross_encoder = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+bi_encoder = SentenceTransformer("BAAI/bge-base-en-v1.5")
+cross_encoder = CrossEncoder("BAAI/bge-reranker-base")
