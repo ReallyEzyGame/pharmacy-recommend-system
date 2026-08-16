@@ -41,6 +41,7 @@ dist-ssr
 
 # data
 *.csv
+data/
 
 # model
 work/

@@ -76,11 +76,11 @@ services:
     # cd into the container's mounted folder before running the create command
     entrypoint: >
       /bin/sh -c "
-      ollama serve &
-      sleep 10;
-      cd /models && ollama create pharmacy_llama3_model -f Modelfile;
-      wait
+      ollama serve
       "
+    # cd /models && ollama create pharmacy_llama3_model -f Modelfile;
+    # wait
+      
 
 volumes:
   es_data:

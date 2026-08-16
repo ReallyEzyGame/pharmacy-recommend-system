@@ -23,7 +23,7 @@ def extract_ingredients(raw_text):
         if clean_name and clean_name != "skin care":
             cleaned_ingredients.append(clean_name)
             
-    # FIX: Join the list into a clean, comma-separated string for the CSV
+    # Join the list into a clean, comma-separated string for the CSV
     return ", ".join(cleaned_ingredients)
 
 print("Loading raw dataset...")
@@ -34,7 +34,7 @@ print("Extracting and standardizing generic ingredients...")
 df['clean_ingredients'] = df['generic_name'].apply(extract_ingredients)
 
 # Save the enriched data to a new file
-output_file = "medicines_enriched.csv"
+output_file = "data/medicines_enriched.csv"
 df.to_csv(output_file, index=False)
 print(f"Data enrichment complete! Saved to {output_file}")
 
